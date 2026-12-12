@@ -58,7 +58,8 @@ const onFan = (swing, r) => ({
 })
 const positionOf = () => clamp01((state.swing + SWING_RADIANS) / (2 * SWING_RADIANS))
 const strengthOf = () => clamp01((state.distance - minD) / STRENGTH_RANGE_PX)
-const rimRadius = () => minD + (state.phase === "choosing" ? MENU_GATE_PX : STRENGTH_RANGE_PX)
+const gate = () => (document.body.classList.contains("embed") ? 190 : MENU_GATE_PX)
+const rimRadius = () => minD + (state.phase === "choosing" ? gate() : STRENGTH_RANGE_PX)
 
 function measure() {
   mainR = main.offsetWidth / 2
@@ -256,7 +257,7 @@ future.addEventListener("pointermove", (e) => {
       state.candidate = candidate
       sounds.candidate(candidate, center.x)
     }
-    if (state.distance >= minD + MENU_GATE_PX) {
+    if (state.distance >= minD + gate()) {
       state.dimension = menu[candidate]
       state.phase = "tuning"
       state.candidate = undefined
@@ -309,6 +310,8 @@ for (const knob of cells) {
     knob.addEventListener("pointerenter", () => sounds.spawn(knob.getBoundingClientRect().left))
   }
 }
+
+if (new URLSearchParams(location.search).has("embed")) document.body.classList.add("embed")
 
 startSound()
 addEventListener(

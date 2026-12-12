@@ -271,3 +271,12 @@ body {
     border-right: 0;
   }
 }
+
+body.embed #states {
+  display: none;
+}
+body.embed #stage {
+  height: 100vh;
+  min-height: 0;
+  max-height: none;
+}
