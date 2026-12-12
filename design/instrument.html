@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Strata — instrument</title>
+    <link rel="stylesheet" href="./instrument.css" />
+  </head>
+  <body>
+    <div id="stage">
+      <svg id="links" aria-hidden="true"><g id="future-hud"></g></svg>
+      <button id="main" class="knob" type="button" aria-label="anchor"></button>
+      <button id="future" class="knob future" type="button" aria-label="value" hidden></button>
+    </div>
+    <div id="states">
+      <div class="cell">
+        <button class="knob" type="button" aria-label="idle"></button>
+      </div>
+      <div class="cell">
+        <button class="knob is-hover" type="button" aria-label="hover"></button>
+      </div>
+      <div class="cell">
+        <button class="knob is-drag" type="button" aria-label="drag"></button>
+      </div>
+      <div class="cell">
+        <button class="knob is-generating" type="button" aria-label="generating"></button>
+      </div>
+      <div class="cell">
+        <button class="knob" data-dimmed type="button" aria-label="dimmed"></button>
+      </div>
+      <div class="cell">
+        <button class="knob future is-loading" type="button" aria-label="spawned"></button>
+      </div>
+      <div class="cell">
+        <button class="knob future" data-tuned style="--fill: 0.2" type="button" aria-label="tuned weak"></button>
+      </div>
+
+      <div class="cell">
+        <button class="knob future" data-tuned style="--fill: 0.86" type="button" aria-label="tuned strong"></button>
+      </div>
+      <div class="cell">
+        <button class="knob future is-realizing" data-tuned type="button" aria-label="tracking"></button>
+      </div>
+      <div class="cell">
+        <button class="knob future" data-dimmed style="--fill: 0.5" type="button" aria-label="dimmed future"></button>
+      </div>
+      <div class="cell">
+        <button class="knob future" data-tuned style="--fill: 1" type="button" aria-label="full"></button>
+      </div>
+      <div class="cell">
+        <button class="knob future" style="--fill: 0.1" type="button" aria-label="spawned weak"></button>
+      </div>
+      <div class="cell">
+        <button class="knob future" data-tuned style="--fill: 0.5" type="button" aria-label="tuned half"></button>
+      </div>
+      <div class="cell">
+        <button class="knob future" data-tuned data-dimmed style="--fill: 0.7" type="button" aria-label="dimmed tuned"></button>
+      </div>
+    </div>
+    <script type="module" src="./instrument.ts"></script>
+  </body>
+</html>
