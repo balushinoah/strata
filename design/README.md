@@ -24,6 +24,21 @@ No visible text is used anywhere; `aria-label` remains for accessibility.
 | `Space`                     | Open / close the fan                           |
 | Double click                | Remove the future knob                         |
 
+## Design tabs
+
+The complete design exploration is vendored, page for page, under `vendor/spaceship/extra/`. Open `vendor/spaceship/extra/style-1.html` and use its top nav; every tab links to the others.
+
+| Group   | Tabs                                                 |
+| ------- | ---------------------------------------------------- |
+| style   | `instrument`, `signal`, `telemetry`, `merged`        |
+| sound   | `soundboard`                                         |
+| knob    | `buffer states`                                      |
+| rail    | `histogram`, `profile`, `meters`                     |
+| pointer | `crosshair`, `ring`, `field`, `steering`, `combined` |
+| tray    | `modules`, `tmux`, `gauges`                          |
+
+These are the original artifacts, text included, because their type and labels are part of what each variant proposes. `instrument.html` at the module root is the text-free extraction for Strata's controls.
+
 ## Provenance
 
 The fan geometry and the sound design are **not re-creations**. They are copied verbatim from [chuanqisun/spaceship](https://github.com/chuanqisun/spaceship), MIT licensed, in `vendor/spaceship/`:
@@ -33,6 +48,8 @@ The fan geometry and the sound design are **not re-creations**. They are copied 
 - `src/text/sound/engine.ts`, `sounds.ts` — the exact Web Audio synth and event sounds
 
 Only import paths in this page's own script differ. The original license is kept at `vendor/spaceship/LICENSE`.
+
+The pages under `vendor/spaceship/extra/` are copied from the same repository's `extra/` directory; only the font URL was changed to the self-hosted copy in this module.
 
 The typeface is JetBrains Mono (SIL OFL), self-hosted at `fonts/jetbrains-mono-latin-wght-normal.woff2` via `@fontsource-variable/jetbrains-mono`.
 
