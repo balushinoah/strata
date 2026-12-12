@@ -1,0 +1,65 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Strata — Drone laboratory</title><link rel="icon" href="data:,"></head>
+<body>
+<canvas id="art" aria-hidden="true"></canvas>
+<header>
+<div class="brand"><svg width="39" height="34" viewBox="0 0 39 34"><path d="M1 24 14 4h9L10 24zm8 5L25 5h6L15 29zm9 0L34 5h4L22 29z"/></svg>STRATA</div>
+<div class="patch"><button id="prev" aria-label="Previous patch">‹</button><select id="patch" aria-label="Patch"></select><button id="next" aria-label="Next patch">›</button><button id="save" title="Save patches and recall stacks" aria-label="Save patches and recall stacks"><svg viewBox="0 0 20 20"><path d="M4 2h12v16l-6-4-6 4z"/></svg></button></div>
+<div class="transport"><button id="breakToggle" title="Toggle breakbeats (N)" aria-pressed="false">Breaks · N</button><button id="rec" title="Record stereo output"><i></i> REC</button><button id="play">▶ Start</button></div>
+</header>
+<div id="layers"><button id="addLayer" title="Add layer (L)">+ Layer</button><div id="strips"></div></div>
+<main>
+<section id="voices" aria-label="Oscillators"><div id="bank"></div></section>
+<section id="center">
+<canvas id="visual"></canvas>
+<nav><button class="active">Artifact</button><button>Tables</button><button>Phase</button><button>History</button></nav>
+<button id="expand" aria-label="Expand view" title="Expand view"><svg viewBox="0 0 20 20"><path d="M2 8V2h6m4 0h6v6m0 4v6h-6m-4 0H2v-6"/></svg></button>
+<div id="legend">Drag to rotate · Scroll to zoom</div><button id="resetView" title="Reset camera" aria-label="Reset camera">↺</button>
+</section>
+<section id="edit"><h2>Harmonics <span id="selected"></span></h2>
+<div class="plot"><canvas id="partials" tabindex="0" title="Left and right select a harmonic. Up and down adjust its level." aria-label="Harmonic amplitude editor"></canvas></div>
+<div id="shapes"><button>Sine</button><button>Odd</button><button>Saw</button><button id="undo">Reset</button></div>
+<div id="sliders"></div></section>
+<section id="filter"><h2>Low pass <span id="cut"></span></h2><canvas id="eq" tabindex="0" title="Left and right change cutoff. Up and down adjust resonance." aria-label="Drag cutoff and resonance"></canvas><div class="axis"><span>20</span><span>200</span><span>2k</span><span>20k Hz</span></div></section>
+<section id="monitor"><h2><div><div id="meters"><button class="active">Scope</button><button>Spectrum</button></div><button id="beats" title="Edit breakbeat">Beat</button></div><div><button id="velvet" title="Latch the overtone layer, or hold B for a swell">Velvet · B</button><button id="band" aria-expanded="false">+ Overtones</button></div><span id="peak">−∞ dB</span></h2><canvas id="scope"></canvas>
+<div id="breakEditor" hidden>
+<div class="beat-head">
+<select id="groove" aria-label="Breakbeat pattern"></select>
+<button id="shuffleBeat" title="Generate another syncopation">Reseed</button>
+<button id="evolve" title="Vary the fourth and eighth bars">Evolve</button>
+<button id="drumSolo">Solo</button><button id="roll" title="Hold R to roll">Fill · R</button>
+<button id="closeBeat" aria-label="Close breakbeat controls">×</button>
+</div>
+<div id="sequence"></div>
+<div id="beatControls"></div>
+</div>
+<div id="overtone" hidden>
+<div class="band-actions"><button id="soloBand">Solo</button><button id="freeze" title="Loop the last eight seconds">Freeze</button><button id="import" title="Loop a local recording">Load take</button><input id="take" type="file" accept="audio/*,.webm,.ogx,.ogg" hidden><button id="muteBand">Mute</button>
+<label>Pan<input type="range" id="bandPan" min="-100" max="100" value="0"><output>0</output></label>
+<label id="loopPitch" hidden title="Tape speed in semitones">Pitch<input type="range" id="bandPitch" min="-12" max="12" value="0"><output>0 st</output></label></div>
+<div class="band-controls">
+<label>Low<input type="range" id="low" min="0" max="1000"><output></output></label>
+<label>High<input type="range" id="high" min="0" max="1000"><output></output></label>
+<label>Gain<input type="range" id="boost" min="-24" max="30"><output></output></label>
+</div>
+<div class="band-controls" id="texture">
+<label>Soft<input type="range" id="soft" min="0" max="100"><output></output></label>
+<label>Body<input type="range" id="body" min="0" max="100"><output></output></label>
+<label>Halo<input type="range" id="halo" min="0" max="100"><output></output></label>
+</div>
+<div class="band-controls" id="phrasing">
+<label>Swell<input type="range" id="swell" min=".1" max="8" step=".1"><output></output></label>
+<label>Breath<input type="range" id="cycle" min="0" max="30" step="1"><output></output></label>
+<button id="raw" title="Bypass the soft treatment">Raw</button>
+</div></div></section>
+<section id="mix"><h2>Effects <span id="rate">STEREO</span></h2><div id="effects"></div></section>
+</main>
+<div id="perform">
+<div class="octaves"><button id="down" title="Octave down (Z)" aria-label="Octave down">−</button><span id="octave">OCT 0</span><button id="up" title="Octave up (X)" aria-label="Octave up">+</button></div>
+<div id="keys" aria-label="Play the drone"></div>
+<div class="expression"><label>Glide <input id="glide" type="range" min="0" max="1200" step="10" value="180"><output>180 ms</output></label><button id="hold" aria-pressed="true" title="Sustain the last note">Hold</button></div>
+</div>
+
+<dialog><form><h2>Library</h2><select id="savedStacks" aria-label="Load saved stack"></select><input id="name" required maxlength="32" placeholder="Name" autocomplete="off"><div><button type="button" id="cancel">Cancel</button><button value="patch" class="lit">Save patch</button><button value="stack" id="saveStack" class="lit">Save stack</button></div></form></dialog>
+<div id="notice" role="status"></div>
+<script type="module" src="./main.ts"></script></body></html>
