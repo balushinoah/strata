@@ -639,7 +639,7 @@
         --cell: 380px;
       }
       .snapshots .stage {
-        --stage-h: 300px;
+        --stage-h: 340px;
       }
       .spec {
         display: grid;
@@ -1246,7 +1246,7 @@
         if (s.phase === "choosing") {
           rimPath.dataset.dashed = ""
           const names = s.menu?.map((d) => d.name) ?? []
-          for (let i = 0; i <= names.length; i++) majors.push(-SWING + sectorOf(names.length) * i)
+          if (names.length) for (let i = 0; i <= names.length; i++) majors.push(-SWING + sectorOf(names.length) * i)
           names.forEach((name, i) => labelAt(g, s.c, -SWING + sectorOf(names.length) * (i + 0.5), labelR, name, i === s.candidate))
           readout = !s.menu ? "loading dimensions…" : s.candidate !== undefined ? previewOf(s.menu[s.candidate]) : "drag through the rim to choose"
         } else if (s.dim.kind === "scale") {
@@ -1313,7 +1313,7 @@
         future.append(label)
         stage.append(main, future)
         const state = { ...initial }
-        let hud = !interactive
+        let hud = true
         let realizeTimer
 
         const place = (knob, p) => (knob.style.translate = `${p.x - knob.offsetWidth / 2}px ${p.y - knob.offsetHeight / 2}px`)
@@ -1367,10 +1367,7 @@
             draw()
           })
           future.addEventListener("pointerleave", () => {
-            if (!future.hasPointerCapture?.(state.pointerId)) {
-              hud = false
-              draw()
-            }
+            if (!future.hasPointerCapture?.(state.pointerId)) draw()
           })
           future.addEventListener("pointerdown", (e) => {
             future.setPointerCapture(e.pointerId)
@@ -1600,5 +1597,6 @@
       }
       setTimeout(streamNext, firstTokenMs)
     </script>
-  </body>
+      <script type="module" src="./sounds.ts"></script>
+</body>
 </html>

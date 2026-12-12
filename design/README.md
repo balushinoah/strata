@@ -39,6 +39,8 @@ The complete design exploration is vendored, page for page, under `vendor/spaces
 
 These are the original artifacts, text included, because their type and labels are part of what each variant proposes. `instrument.html` at the module root is the text-free extraction for Strata's controls.
 
+Every page except the soundboard loads `sounds.ts`, a shared bridge that attaches the original Spaceship UI sounds to every knob, button, box, stage, and input on that page. The soundboard runs its own audio for auditioning the full sound set. The style variants also carry the fixes from the instrument work: the empty-menu NaN guard, the always-visible fan HUD, and the taller snapshot stages.
+
 ## Provenance
 
 The fan geometry and the sound design are **not re-creations**. They are copied verbatim from [chuanqisun/spaceship](https://github.com/chuanqisun/spaceship), MIT licensed, in `vendor/spaceship/`:
